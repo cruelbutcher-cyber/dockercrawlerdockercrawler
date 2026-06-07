@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: pycrawler
+    env: docker
+    plan: free
+    dockerfilePath: Dockerfile
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "5000"

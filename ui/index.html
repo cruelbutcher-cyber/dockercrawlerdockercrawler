@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Web Crawler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Enhanced Web Crawler</h1>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('crawler')">Web Crawler</button>
+            <button class="tab-btn" onclick="switchTab('search')">
+                Web Search
+                <span id="search-badge" class="badge hidden"></span>
+            </button>
+        </div>
+
+        <div class="tab-content active" id="tab-crawler">
+            <div class="card glass">
+                <div class="input-group">
+                    <label for="url">Website URL</label>
+                    <input type="text" id="url" value="https://example.com" placeholder="https://example.com">
+                </div>
+                <div class="input-group row">
+                    <div class="col">
+                        <label for="keyword">Keyword</label>
+                        <input type="text" id="keyword" value="gowithguide, go with guide, go-with-guide">
+                    </div>
+                    <div class="col">
+                        <label for="mode">Crawl Mode</label>
+                        <select id="mode">
+                            <option value="Quick">Quick</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Complete" selected>Complete</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="btn-run" class="btn btn-primary" onclick="startCrawl()">Run</button>
+                    <button id="btn-stop" class="btn btn-danger" onclick="stopCrawl()" disabled>Stop</button>
+                    <button id="btn-save-crawler" class="btn" onclick="saveCrawlerResults()" disabled>Save Results</button>
+                </div>
+            </div>
+
+            <div class="status-panel glass">
+                <div class="status-header">
+                    <span id="crawler-status">Idle</span>
+                    <span id="crawler-matches">Matches found: 0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="crawler-progress"></div>
+                </div>
+                <div class="log-container" id="crawler-log"></div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="tab-search">
+            <div class="card glass info-card">
+                <p>Web Search automatically runs when you start the Web Crawler.</p>
+                <p>Status: <strong id="search-status">Waiting for crawler to start...</strong></p>
+                <div class="actions" style="margin-top: 10px;">
+                    <button id="btn-save-search" class="btn" onclick="saveSearchResults()" disabled>Save Results</button>
+                </div>
+            </div>
+
+            <div class="status-panel glass search-results-panel">
+                <div class="status-header">
+                    <span>Search Results</span>
+                    <span id="search-matches">Matches found: 0</span>
+                </div>
+                <div class="log-container" id="search-log"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
